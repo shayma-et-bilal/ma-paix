@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070608">
+<title>Je t’aime, encore et encore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito:wght@500;800&display=swap">
+<link rel="stylesheet" href="portrait.css">
+<link rel="preload" as="image" href="photos/portrait.jpg">
+</head>
+<body class="attente">
+<canvas id="toile" role="img" tabindex="0"></canvas>
+
+<header class="haut" id="haut">
+  <h1><span id="titre"></span><span class="compte"><span id="compte">1</span> fois…</span></h1>
+</header>
+
+<footer class="bas" id="bas">
+  <p class="chute" id="chute"></p>
+  <p class="detail" id="detail"></p>
+  <p class="aide" id="aide">Zoome sur ton visage pour lire les mots</p>
+</footer>
+
+<!-- Écran de départ : un téléphone ne joue du son qu'après un toucher -->
+<div class="depart" id="depart">
+  <p id="invite"></p>
+  <button type="button" id="commencer" disabled>Commencer</button>
+</div>
+
+<div class="pied">
+  <div><button type="button" class="action" id="action">Passer</button><a class="action suite" id="suite" hidden></a></div>
+  <div class="musique" id="musique" hidden><div id="lecteur"></div></div>
+</div>
+
+<script src="contenu.js"></script>
+<script src="portrait.js"></script>
+</body>
+</html>

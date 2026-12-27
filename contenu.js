@@ -7,7 +7,33 @@
   - Photos : mets tes fichiers dans le dossier photos/ puis écris leur nom ici.
 */
 window.CADEAU = {
-  // La page d'accueil (index.html) : la lettre qui devient son portrait
+  // ----- La page d'accueil (index.html) : la lune qui devient son visage -----
+  qamary: {
+    nom: "Qamary",
+    arabe: "قمري",
+    sens: "ma lune",
+    invite: "Monte le son, puis touche la lune.",
+    // Les phrases du film, dans l'ordre. Un / passe à la ligne.
+    phrases: [
+      "On promet toujours la lune / à celle qu’on aime.",
+      "Moi, je te l’ai écrite.",
+      "Mais elle n’a pas ton sourire.",
+      "Alors même la lune / est passée derrière toi."
+    ],
+    chute: "C’est toi, ma lune.",
+    aide: "Touche l’écran, il me reste des mots pour toi.",   // chaque appui montre un des mots doux de « intro » plus bas
+    reste: "Il m’en reste {n}.",                              // le décompte sous chaque mot doux
+    encore: "Touche encore une fois.",                        // sous le tout dernier
+    apresLesMots: "Et je n’ai pas fini.",                     // quand elle les a tous vus
+    description: "Portrait de Shayma qui sourit devant la pleine lune, dessiné avec 34 000 « je t’aime » en 52 langues",
+    // Le bouton de la fin, qui mène au code, à la lettre et à la demande. texte: "" pour l'enlever.
+    suite: { texte: "Il reste un secret", page: "secret.html" },
+    // La musique du reel : « Angel (Radio Edit) », Massive Attack et Horace Andy, dans le lecteur officiel Spotify.
+    // Pour changer : lien du titre sur Spotify, garde ce qui suit « /track/ ». "" = pas de musique.
+    musique: "spotify:track:251Z09sv8vS6YKYiRqcvw4"
+  },
+
+  // ----- Les langues, et la page de secours (portrait.html) pour les très vieux téléphones -----
   portrait: {
     photo: "photos/portrait.jpg",       // portrait détouré sur fond noir, format 6:7
     description: "Portrait de Shayma qui sourit, dessiné avec 34 000 « je t'aime »",
@@ -16,9 +42,6 @@ window.CADEAU = {
     chute: "…jusqu’à ce que la lettre devienne toi",
     signature: "Bilal",
     invite: "Monte le son, j’ai quelque chose à te dire",
-    // La musique du reel : « Angel (Radio Edit) », Massive Attack et Horace Andy, dans le lecteur officiel Spotify.
-    // Pour changer : lien du titre sur Spotify, garde ce qui suit « /track/ ». "" = pas de musique.
-    musique: "spotify:track:251Z09sv8vS6YKYiRqcvw4",
     // Un homme qui parle à une femme. Vérifié sur en.wiktionary.org/wiki/I_love_you
     langues: [
       "Je t’aime", "كنبغيك", "أحبكِ", "Hamlaγkem", "I love you", "Te amo", "Ti amo", "Eu te amo", "Te iubesc",
@@ -32,7 +55,7 @@ window.CADEAU = {
     ]
   },
 
-  // ----- Tout ce qui suit est pour l'ancienne page (ancien.html) -----
+  // ----- Tout ce qui suit est pour la page du secret (secret.html) -----
 
   // 0. Le premier écran, dès qu'elle scanne le QR code : les mots forment un cœur
   intro: {

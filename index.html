@@ -4,39 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#070608">
-<title>Je t’aime, encore et encore</title>
+<meta name="theme-color" content="#050613">
+<title>Qamary</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z' fill='%23e9d3a1'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito:wght@500;800&display=swap">
-<link rel="stylesheet" href="portrait.css">
-<link rel="preload" as="image" href="photos/portrait.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Great+Vibes&family=Nunito:wght@500;800&display=swap">
+<link rel="stylesheet" href="qamary.css">
+<link rel="preload" as="image" href="photos/lune.jpg">
 </head>
-<body class="attente">
-<canvas id="toile" role="img" tabindex="0"></canvas>
+<body class="accueil">
+<canvas id="ciel" role="img" tabindex="-1"></canvas>
 
-<header class="haut" id="haut">
-  <h1><span id="titre"></span><span class="compte"><span id="compte">1</span> fois…</span></h1>
-</header>
+<!-- Accueil : elle touche la lune. Un téléphone ne joue du son qu'après un toucher. -->
+<main id="accueil">
+  <button type="button" id="lune" disabled><span class="lecteur-seul">Toucher la lune pour commencer</span></button>
+  <div class="bienvenue">
+    <h1 id="nom"></h1>
+    <p class="sens"><span id="arabe" lang="ar" dir="rtl"></span> <span id="sens"></span></p>
+    <p class="invite" id="invite" aria-live="polite"></p>
+    <button type="button" class="lien" id="sans-musique" hidden>Continuer sans musique</button>
+  </div>
+</main>
 
-<footer class="bas" id="bas">
-  <p class="chute" id="chute"></p>
-  <p class="detail" id="detail"></p>
-  <p class="aide" id="aide">Zoome sur ton visage pour lire les mots</p>
+<!-- Pendant le film -->
+<p class="compteur" id="compteur" aria-hidden="true"><span id="compte">1</span> <small id="unite"></small></p>
+<div class="phrases" id="phrases" aria-live="polite"></div>
+<button type="button" class="lien passer" id="passer">Passer</button>
+
+<!-- À la fin -->
+<footer class="fin" id="fin">
+  <p class="chute" id="chute" aria-live="polite"></p>
+  <p class="aide" id="aide"></p>
+  <div class="boutons">
+    <button type="button" class="lien" id="revoir">Revoir</button>
+    <a class="bouton" id="suite" hidden></a>
+    <button type="button" class="lien" id="lire">Zoomer</button>
+  </div>
 </footer>
-
-<!-- Écran de départ : un téléphone ne joue du son qu'après un toucher -->
-<div class="depart" id="depart">
-  <p id="invite"></p>
-  <button type="button" id="commencer" disabled>Commencer</button>
-</div>
-
-<div class="pied">
-  <button type="button" class="action" id="action">Passer</button>
-  <div class="musique" id="musique" hidden><div id="lecteur"></div></div>
-</div>
+<div class="musique" id="musique" hidden><div id="lecteur"></div></div>
 
 <script src="contenu.js"></script>
-<script src="portrait.js"></script>
+<script src="qamary.js"></script>
 </body>
 </html>

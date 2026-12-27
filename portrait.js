@@ -2,7 +2,7 @@
    Chaque mot est vraiment dessiné ; la photo ne sert qu'à donner leur couleur aux lettres. */
 (function () {
   "use strict";
-  var P = (window.CADEAU || {}).portrait;
+  var P = (window.CADEAU || {}).portrait, Q = window.CADEAU.qamary; P.musique = Q.musique;
   function $(id) { return document.getElementById(id); }
 
   var LIGNES = 500, PAR_LIGNE = 68, TOTAL = LIGNES * PAR_LIGNE;
@@ -28,6 +28,7 @@
   function faireToile(l, h) { var c = document.createElement("canvas"); c.width = l; c.height = h; return c; }
 
   $("titre").textContent = P.titre;
+  if (Q.suite && Q.suite.texte) { $("suite").textContent = Q.suite.texte; $("suite").href = Q.suite.page; $("suite").hidden = false; }
   $("chute").textContent = P.chute;
   $("invite").textContent = P.invite;
   $("detail").textContent = "Écrit en " + nb + " langues, par " + P.signature;

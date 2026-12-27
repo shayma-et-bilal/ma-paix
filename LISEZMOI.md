@@ -1,14 +1,28 @@
-# La lettre qui devient toi (page d'accueil)
+# Qamary (page d'accueil)
 
-`index.html` écrit 34 000 fois « je t'aime », en 52 langues, jusqu'à dessiner le portrait. Une fois le dessin fini, on peut zoomer (pincer, double appui ou molette) pour lire les mots.
+`index.html` : une lune en croissant dans la nuit. Elle la touche, la musique démarre et un film d'environ 30 secondes commence.
 
-- Musique : « Angel (Radio Edit) » de Massive Attack et Horace Andy, celle du reel, dans le lecteur officiel Spotify. Sans compte Spotify connecté, le lecteur joue un extrait d'environ 30 secondes. L'écriture démarre avec la musique.
-- Textes, prénom, photo, musique et langues : bloc `portrait` au début de `contenu.js`.
-- Portrait : `photos/portrait.jpg`, détouré sur fond noir, format 6:7.
+1. La caméra plonge vers la lune et la nuit tombe.
+2. Un « Je t'aime » s'allume tout seul, puis les 52 langues, puis 34 000 : c'est la lune elle-même qui est écrite.
+3. La lune éclate, les mots tournent en galaxie, puis se rassemblent. Son sourire apparaît en premier.
+4. Une pleine lune passe derrière elle, et « Qamary » s'écrit en or, lui aussi avec des « je t'aime ».
+
+À la fin, chaque appui sur l'écran montre un des mots doux (liste `intro.mots` de `contenu.js`). Glisser le doigt fait tourner le portrait, pincer ou « Zoomer » permet de lire les mots. Le bouton doré « Il reste un secret » mène au code, aux photos, à la lettre et à la demande.
+
+## Changer quelque chose
+Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, la musique, le bouton de la fin (`texte: ""` l'enlève).
+
+## Musique
+« Angel (Radio Edit) » de Massive Attack et Horace Andy, celle du reel, dans le lecteur officiel Spotify. Sans compte Spotify connecté, le lecteur joue un extrait d'environ 30 secondes, et les grands moments du film tombent sur ses basses. Si le téléphone refuse de lancer la musique tout seul, la page demande d'appuyer sur ▶.
+
+## Fichiers
+- `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`.
+- `photos/qamary.jpg` et `photos/qamary-relief.jpg` : le portrait, sa silhouette et son relief, tirés de `photos/nous-1.jpg`.
+- `photos/lune.jpg` : vraie carte de la Lune, contraste renforcé. Crédit : NASA's Scientific Visualization Studio, CGI Moon Kit, https://svs.gsfc.nasa.gov/4720
+- `portrait.html`, `portrait.js`, `portrait.css` : version simple, affichée toute seule si le téléphone est trop ancien.
 - Traductions vérifiées sur https://en.wiktionary.org/wiki/I_love_you
-- Il n'y a pas de code secret sur cette page.
 
-L'ancienne page (code, photos, lettre, demande) est gardée telle quelle dans `ancien.html`. Tout ce qui suit la décrit.
+L'ancienne page d'accueil est gardée telle quelle dans `secret.html`. Tout ce qui suit la décrit.
 
 # Cadeau surprise : la demande en mariage
 
