@@ -40,8 +40,6 @@ body.attente .haut, body.attente .action { visibility: hidden; }
   font: 500 .95rem "Nunito", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
 }
 .action:focus-visible { outline: 2px solid var(--rose); }
-.suite { display: none; align-items: center; text-decoration: none; background: var(--rose); color: #2a1218; font-weight: 800; }
-body.fini:not(.zoome) .suite:not([hidden]) { display: inline-flex; }
 @media (hover: hover) { .action:hover { color: var(--creme); } }
 
 /* Téléphone à l'horizontale : le texte passe sur les côtés */

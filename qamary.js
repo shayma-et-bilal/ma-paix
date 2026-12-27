@@ -650,7 +650,6 @@ void main() {
   var elPhrases = Q.phrases.map(function (t) { var p = document.createElement("p"); p.className = "phrase"; decouper(p, t); p.hidden = true; $("phrases").appendChild(p); return p; });
   $("nom").textContent = Q.nom; $("arabe").textContent = Q.arabe; $("sens").textContent = Q.sens; $("invite").textContent = Q.invite;
   $("aide").textContent = Q.aide; $("unite").textContent = "« je t’aime »"; toile.setAttribute("aria-label", Q.description);
-  if (Q.suite && Q.suite.texte) { $("suite").textContent = Q.suite.texte; $("suite").href = Q.suite.page; $("suite").hidden = false; }
   var phraseVue = -1, compteVu = -1;
   function textes(t) {
     var i, a = -1; for (i = 0; i < PHRASES.length; i++) if (t >= PHRASES[i][0] && t < PHRASES[i][1]) a = i;

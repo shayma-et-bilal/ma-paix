@@ -28,7 +28,6 @@
   function faireToile(l, h) { var c = document.createElement("canvas"); c.width = l; c.height = h; return c; }
 
   $("titre").textContent = P.titre;
-  if (Q.suite && Q.suite.texte) { $("suite").textContent = Q.suite.texte; $("suite").href = Q.suite.page; $("suite").hidden = false; }
   $("chute").textContent = P.chute;
   $("invite").textContent = P.invite;
   $("detail").textContent = "Écrit en " + nb + " langues, par " + P.signature;

@@ -7,10 +7,10 @@
 3. La lune éclate, les mots tournent en galaxie, puis se rassemblent. Son sourire apparaît en premier.
 4. Une pleine lune passe derrière elle, et « Qamary » s'écrit en or, lui aussi avec des « je t'aime ».
 
-À la fin, chaque appui sur l'écran montre un des mots doux (liste `intro.mots` de `contenu.js`). Glisser le doigt fait tourner le portrait, pincer ou « Zoomer » permet de lire les mots. Le bouton doré « Il reste un secret » mène au code, aux photos, à la lettre et à la demande.
+À la fin, chaque appui sur l'écran montre un des mots doux (liste `intro.mots` de `contenu.js`). Glisser le doigt fait tourner le portrait, pincer ou « Zoomer » permet de lire les mots.
 
 ## Changer quelque chose
-Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, le son, le bouton de la fin (`texte: ""` l'enlève).
+Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, le son.
 
 ## Son
 `sons/qamary.mp3` : 5 secondes de silence, puis ton son. La première basse tombe sur le premier « Je t'aime », la batterie entre sur la vague de mots. Ton extrait dure 13 secondes, alors il reprend deux fois sur l'entrée de la batterie : pile à l'explosion, puis quand « Qamary » s'écrit en or. Il s'éteint doucement à la fin.
@@ -19,7 +19,7 @@ Le fichier part dès l'appui sur la lune, parce qu'un téléphone n'accepte de l
 
 C'est un extrait de « Angel » (Massive Attack), une chanson protégée : si on te demande de l'enlever, mets `son: ""`.
 
-Après une modification de `contenu.js`, `qamary.js` ou `qamary.css`, change le numéro `?v=2` dans `index.html` (`?v=3`, `?v=4`…). Sinon un téléphone qui a déjà ouvert la page peut garder l'ancienne version pendant 10 minutes.
+Après une modification de `contenu.js`, `qamary.js` ou `qamary.css`, change le numéro `?v=3` dans `index.html` (`?v=4`, `?v=5`…). Sinon un téléphone qui a déjà ouvert la page peut garder l'ancienne version pendant 10 minutes.
 
 ## Fichiers
 - `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`.
@@ -28,7 +28,7 @@ Après une modification de `contenu.js`, `qamary.js` ou `qamary.css`, change le 
 - `portrait.html`, `portrait.js`, `portrait.css` : version simple, affichée toute seule si le téléphone est trop ancien.
 - Traductions vérifiées sur https://en.wiktionary.org/wiki/I_love_you
 
-L'ancienne page d'accueil est gardée telle quelle dans `secret.html`. Tout ce qui suit la décrit.
+L'ancienne page (code, photos, lettre, demande en mariage) n'est plus sur le site : son adresse, `secret.html`, ramène à la lune. Ses autres fichiers sont toujours dans le dépôt. Pour la remettre : `git checkout 761ecb8 -- secret.html`. Tout ce qui suit la décrit.
 
 # Cadeau surprise : la demande en mariage
 

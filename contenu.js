@@ -26,8 +26,6 @@ window.CADEAU = {
     encore: "Touche encore une fois.",                        // sous le tout dernier
     apresLesMots: "Et je n’ai pas fini.",                     // quand elle les a tous vus
     description: "Portrait de Shayma qui sourit devant la pleine lune, dessiné avec 34 000 « je t’aime » en 52 langues",
-    // Le bouton de la fin, qui mène au code, à la lettre et à la demande. texte: "" pour l'enlever.
-    suite: { texte: "Il reste un secret", page: "secret.html" },
     // Le son. Il part dès qu'elle touche la lune, mais commence par 5 secondes de silence :
     // la première basse tombe pile sur le premier « Je t'aime ». "" = pas de son.
     son: "sons/qamary.mp3"
@@ -55,7 +53,8 @@ window.CADEAU = {
     ]
   },
 
-  // ----- Tout ce qui suit est pour la page du secret (secret.html) -----
+  // ----- L'ancienne page : code, photos, lettre, demande. Elle n'est plus sur le site. -----
+  // Garde quand même les mots doux de « intro » : la page d'accueil les montre à la fin.
 
   // 0. Le premier écran, dès qu'elle scanne le QR code : les mots forment un cœur
   intro: {
