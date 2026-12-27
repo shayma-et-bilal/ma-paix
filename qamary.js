@@ -710,15 +710,16 @@ void main() {
   $("revoir").addEventListener("click", function () { if (etat !== "fini") return; voile(function () { position = null; ignore = performance.now() + 900; if (son) son.restart(); commencer(); }); });
 
   // Téléphone qui peine : on baisse la définition. Si ça ne change rien (économie d'énergie), on la remet et on n'y touche plus.
-  var mesures = [], essai = null, verrou = fige !== null, rattrape = false, geste = 0, pair = 0;
+  var mesures = [], cumul = 0, essai = null, verrou = fige !== null, rattrape = false, geste = 0, pair = 0;
   function surveiller(reel) {
-    if (verrou || !reel || mesures.push(reel) < 24) return;
-    var md = mesures.sort(function (a, b) { return a - b; })[12]; mesures = [];
+    if (verrou || !reel) return;
+    var n = mesures.push(reel); cumul += reel; if (n < 24 && (n < 5 || cumul < 1.2)) return;   // 24 images, ou un peu plus d'une seconde si ça rame vraiment
+    var md = mesures.sort(function (a, b) { return a - b; })[n >> 1]; mesures = []; cumul = 0;
     if (essai && md > essai.md * 0.85 && md < 0.045) { echelle = essai.e; verrou = true; tailler(); }
-    else if (md > 0.027 && echelle > 0.34) { essai = { e: echelle, md: md }; echelle = Math.max(0.34, echelle * (md > 0.05 ? 0.62 : 0.8)); tailler(); }
+    else if (md > 0.027 && echelle > 0.34) { essai = { e: echelle, md: md }; echelle = Math.max(0.34, echelle * (md > 0.15 ? 0.45 : md > 0.05 ? 0.62 : 0.8)); tailler(); }
     else essai = null;
   }
-  document.addEventListener("visibilitychange", function () { rattrape = true; mesures = []; });
+  document.addEventListener("visibilitychange", function () { rattrape = true; mesures = []; cumul = 0; });
   function boucle(m) {
     requestAnimationFrame(boucle);
     var repos = etat === "fini" && !doigts.size && m - geste > 9000 && vue.z === 1; if (repos && (pair ^= 1)) return;   // au repos, une image sur deux : moins de batterie
@@ -728,8 +729,8 @@ void main() {
       if (position && position.extrait) { var ec = position.s + (performance.now() - position.a) / 1000 - temps; if (Math.abs(ec) < 3) r = 1 + borne(ec * 1.2, -0.35, 0.35); else if (rattrape && ec > 0) temps += ec; rattrape = false; }   // le film se cale sur la musique
       temps += dt * r; textes(temps); if (temps >= T.fin) finir();
     } else if (etat === "fini") { temps += dt; interaction(dt); }
+    if (!repos) surveiller(reel);                                     // avant le dessin : changer la définition efface l'image
     dessiner(scene(temps, ambiance));
-    if (!repos) surveiller(reel);
   }
 
   /* ---------- Toucher, glisser, zoomer ---------- */
