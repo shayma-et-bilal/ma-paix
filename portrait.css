@@ -1,0 +1,43 @@
+:root { --fond: #070608; --creme: #fbeef0; --rose: #e8c1b8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--fond); color: var(--creme); }
+body { font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#toile { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: zoom-in; }
+#toile:focus { outline: none; }
+#toile:focus-visible { outline: 2px solid var(--rose); outline-offset: -4px; }
+
+.haut, .bas { position: fixed; left: 0; right: 0; z-index: 2; padding: 0 22px; text-align: center; pointer-events: none; transition: opacity .5s ease; }
+.haut { top: 0; padding-top: calc(4.6vh + env(safe-area-inset-top)); padding-bottom: 5vh; background: linear-gradient(var(--fond) 62%, transparent); }
+.bas { bottom: 0; padding-bottom: calc(62px + env(safe-area-inset-bottom)); padding-top: 6vh; background: linear-gradient(transparent, var(--fond) 34%); }
+body.zoome .haut, body.zoome .bas { opacity: 0; }
+
+h1, .chute, .signature { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; text-shadow: 0 0 22px rgba(232, 150, 170, .45); }
+h1 { font-size: clamp(1.7rem, min(7.6vw, 4.6vh), 3rem); line-height: 1.08; }
+h1 > span { display: block; }
+.compte { font-size: 1.28em; font-variant-numeric: tabular-nums lining-nums; }
+.chute { font-size: clamp(1.45rem, min(6.4vw, 3.9vh), 2.5rem); line-height: 1.12; text-wrap: balance; }
+.detail { margin: 10px 0 0; font-size: .8rem; color: var(--rose); }
+.signature { margin-top: 6px; font-size: 1.2rem; font-weight: 500; }
+.aide { margin: 8px 0 0; font-size: .8rem; opacity: .7; }
+
+.bas > * { opacity: 0; transform: translateY(8px); transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+body.fini .bas > * { opacity: 1; transform: none; }
+body.fini .bas > .detail { transition-delay: .7s; }
+body.fini .bas > .signature { transition-delay: 1.1s; }
+body.fini .bas > .aide { opacity: .7; transition-delay: 2.2s; }
+
+.action {
+  position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: rgba(7, 6, 8, .88); color: var(--rose);
+  font: 500 .95rem "Nunito", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
+}
+.action:focus-visible { outline: 2px solid var(--rose); }
+@media (hover: hover) { .action:hover { color: var(--creme); } }
+
+/* Téléphone à l'horizontale : le texte passe sur les côtés */
+@media (orientation: landscape) and (max-height: 520px) {
+  .haut, .bas { width: 32vw; padding: 0 12px; background: none; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .haut { right: auto; } .bas { left: auto; }
+  h1 { font-size: 1.7rem; } .chute { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bas > * { transition-duration: .01s; transition-delay: 0s !important; transform: none; } }

@@ -1,3 +1,14 @@
+# La lettre qui devient toi (page d'accueil)
+
+`index.html` écrit 34 000 fois « je t'aime », en 52 langues, jusqu'à dessiner le portrait. Une fois le dessin fini, on peut zoomer (pincer, double appui ou molette) pour lire les mots.
+
+- Textes, prénom, photo et langues : bloc `portrait` au début de `contenu.js`.
+- Portrait : `photos/portrait.jpg`, détouré sur fond noir, format 6:7.
+- Traductions vérifiées sur https://en.wiktionary.org/wiki/I_love_you
+- Il n'y a pas de code secret sur cette page.
+
+L'ancienne page (code, photos, lettre, demande) est gardée telle quelle dans `ancien.html`. Tout ce qui suit la décrit.
+
 # Cadeau surprise : la demande en mariage
 
 Page pour téléphone, à ouvrir avec le QR code. Adresse : https://shayma-et-bilal.github.io/ma-paix/

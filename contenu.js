@@ -7,6 +7,29 @@
   - Photos : mets tes fichiers dans le dossier photos/ puis écris leur nom ici.
 */
 window.CADEAU = {
+  // La page d'accueil (index.html) : la lettre qui devient son portrait
+  portrait: {
+    photo: "photos/portrait.jpg",       // portrait détouré sur fond noir, format 6:7
+    description: "Portrait de Shayma qui sourit, dessiné avec 34 000 « je t'aime »",
+    depart: [0.44, 0.615],              // où l'écriture commence (0 à 1, gauche-droite puis haut-bas) : son sourire
+    titre: "J’ai écrit « je t’aime »",
+    chute: "…jusqu’à ce que la lettre devienne toi",
+    signature: "Bilal",
+    // Un homme qui parle à une femme. Vérifié sur en.wiktionary.org/wiki/I_love_you
+    langues: [
+      "Je t’aime", "كنبغيك", "أحبكِ", "Hamlaγkem", "I love you", "Te amo", "Ti amo", "Eu te amo", "Te iubesc",
+      "T’estimo", "Ich liebe dich", "Ik hou van jou", "Jag älskar dig", "Jeg elsker dig", "Jeg elsker deg",
+      "Ég elska þig", "Minä rakastan sinua", "Ma armastan sind", "Szeretlek", "Seni seviyorum",
+      "Səni sevirəm", "Я тебя люблю", "Я тебе кохаю", "Обичам те", "Volim te", "Те сакам", "Kocham cię",
+      "Miluji tě", "Ľúbim ťa", "Aš tave myliu", "Σ’ αγαπώ", "Të dua", "მიყვარხარ", "ես քեզ սիրում եմ",
+      "دوستت دارم", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি", "我愛你", "愛してる", "사랑해", "ผมรักคุณ",
+      "Anh yêu em", "Aku cinta kamu", "Mahal kita", "Ninakupenda", "Ngiyakuthanda", "Ek het jou lief",
+      "Mi amas vin", "Maite zaitut", "Rydw i’n dy garu di", "Tá grá agam duit", "Da garan"
+    ]
+  },
+
+  // ----- Tout ce qui suit est pour l'ancienne page (ancien.html) -----
+
   // 0. Le premier écran, dès qu'elle scanne le QR code : les mots forment un cœur
   intro: {
     centre: "ma paix",
