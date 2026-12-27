@@ -669,10 +669,10 @@ void main() {
   // Il part donc dès l'appui sur la lune, le seul moment où un téléphone accepte de lancer un son.
   var son = null, repere = { s: 0, a: 0 }, saut = 0, reprise = false;
   if (Q.son && fige === null) {
-    son = $("son"); son.src = Q.son;
+    son = $("son") || new Audio(); son.src = Q.son;
     son.addEventListener("playing", function () { document.body.classList.add("sonne"); });
     ["pause", "ended", "error"].forEach(function (n) { son.addEventListener(n, function () { document.body.classList.remove("sonne"); }); });
-    $("muet").addEventListener("click", function () { son.muted = !son.muted; this.setAttribute("aria-pressed", son.muted); });
+    if ($("muet")) $("muet").addEventListener("click", function () { son.muted = !son.muted; this.setAttribute("aria-pressed", son.muted); });
   }
   function relancer() { var p = son.play(); if (p) p.catch(function () { /* son refusé : le film continue en silence */ }); }
   function jouer(t) { if (!son) return; if (son.currentTime !== t) try { son.currentTime = t; } catch (e) { /* pas encore chargé */ } relancer(); }

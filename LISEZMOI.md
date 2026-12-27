@@ -19,6 +19,8 @@ Le fichier part dès l'appui sur la lune, parce qu'un téléphone n'accepte de l
 
 C'est un extrait de « Angel » (Massive Attack), une chanson protégée : si on te demande de l'enlever, mets `son: ""`.
 
+Après une modification de `contenu.js`, `qamary.js` ou `qamary.css`, change le numéro `?v=2` dans `index.html` (`?v=3`, `?v=4`…). Sinon un téléphone qui a déjà ouvert la page peut garder l'ancienne version pendant 10 minutes.
+
 ## Fichiers
 - `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`.
 - `photos/qamary.jpg` et `photos/qamary-relief.jpg` : le portrait, sa silhouette et son relief, tirés de `photos/nous-1.jpg`.
