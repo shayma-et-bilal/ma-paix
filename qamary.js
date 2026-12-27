@@ -181,7 +181,7 @@ void main() {
       ci = mix(vec3(1., .86, .62), vec3(.78, .87, 1.), vH.z) * (.45 + 1.1 * sc) * (.10 + 1.9 * pow(vH.w, 6.));
     }
     ci += vec3(1.25, 1., .62) * vLum.w;
-    c = mix(c, ci, vi); al *= mix(1., mi, vi); plein = mix(plein, vFam == 3 ? .3 : 1., vi);
+    c = mix(c, ci, vi); al *= mix(1., mi, vi); plein = mix(plein, vFam == 3 ? 0. : 1., vi);   // une étoile éclaire, elle n'assombrit jamais le ciel
   }
   a *= al; if (a < .004) discard;
   o = vec4(c * a, a * plein);
