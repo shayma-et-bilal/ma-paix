@@ -1,6 +1,6 @@
 # Qamary (page d'accueil)
 
-`index.html` : une lune en croissant dans la nuit. Elle la touche, un film d'environ 30 secondes commence. Le son arrive avec les premiers mots.
+`index.html` : elle tape d'abord le code, et la lune s'allume un peu plus à chaque chiffre. Ensuite elle touche la lune, et un film d'environ 30 secondes commence. Le son arrive avec les premiers mots.
 
 1. La caméra plonge vers la lune et la nuit tombe.
 2. Un « Je t'aime » s'allume tout seul, puis les 52 langues, puis 34 000 : c'est la lune elle-même qui est écrite.
@@ -12,6 +12,11 @@
 ## Changer quelque chose
 Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, le son.
 
+## Code
+Les réglages sont tout en haut de `contenu.js` : `code` (des chiffres seulement), la phrase, l'indice et le message d'erreur. `code: ""` enlève cet écran. Le code est demandé à chaque ouverture, aussi sur `portrait.html`.
+
+Il cache la page, mais ce n'est pas une vraie protection : quelqu'un qui lit les fichiers du site ou du dépôt peut trouver le code, la photo et les textes.
+
 ## Son
 `sons/qamary.mp3` : 5 secondes de silence, puis ton son. La première basse tombe sur le premier « Je t'aime », la batterie entre sur la vague de mots. Ton extrait dure 13 secondes, alors il reprend deux fois sur l'entrée de la batterie : pile à l'explosion, puis quand « Qamary » s'écrit en or. Il s'éteint doucement à la fin.
 
@@ -19,12 +24,13 @@ Le fichier part dès l'appui sur la lune, parce qu'un téléphone n'accepte de l
 
 C'est un extrait de « Angel » (Massive Attack), une chanson protégée : si on te demande de l'enlever, mets `son: ""`.
 
-Après une modification de `contenu.js`, `qamary.js` ou `qamary.css`, change le numéro `?v=3` dans `index.html` (`?v=4`, `?v=5`…). Sinon un téléphone qui a déjà ouvert la page peut garder l'ancienne version pendant 10 minutes.
+Après une modification de `contenu.js`, `qamary.js`, `qamary.css` ou `verrou.js`, change le numéro `?v=4` dans `index.html` et `portrait.html` (`?v=5`, `?v=6`…). Sinon un téléphone qui a déjà ouvert la page peut garder l'ancienne version pendant 10 minutes.
 
 ## Fichiers
-- `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`.
+- `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`, puis le code.
 - `photos/qamary.jpg` et `photos/qamary-relief.jpg` : le portrait, sa silhouette et son relief, tirés de `photos/nous-1.jpg`.
 - `photos/lune.jpg` : vraie carte de la Lune, contraste renforcé. Crédit : NASA's Scientific Visualization Studio, CGI Moon Kit, https://svs.gsfc.nasa.gov/4720
+- `verrou.js`, `verrou.css` : l'écran de code, commun aux deux pages.
 - `portrait.html`, `portrait.js`, `portrait.css` : version simple, affichée toute seule si le téléphone est trop ancien.
 - Traductions vérifiées sur https://en.wiktionary.org/wiki/I_love_you
 

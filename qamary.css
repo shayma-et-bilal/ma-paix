@@ -1,5 +1,5 @@
 :root {
-  --nuit: #050613; --argent: #e9edf8; --or: #ecd3a1; --brume: #aeb6d0; --pied: calc(16px + env(safe-area-inset-bottom));
+  --nuit: #050613; --argent: #e9edf8; --or: #ecd3a1; --brume: #aeb6d0; --pied: calc(16px + env(safe-area-inset-bottom)); --haut-verrou: calc(27% + min(29vw, 19%));   /* le code commence sous la lune */
   --script: "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
 }

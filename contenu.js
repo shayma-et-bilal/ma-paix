@@ -7,6 +7,12 @@
   - Photos : mets tes fichiers dans le dossier photos/ puis écris leur nom ici.
 */
 window.CADEAU = {
+  // ----- Le code à taper pour entrer -----
+  code: "1704",                                          // des chiffres seulement. "" = pas de code
+  codePhrase: "Quatre chiffres pour décrocher la lune.",
+  indice: "Indice : ta date",                            // "" pour ne rien afficher
+  codeFaux: "Pas tout à fait… essaie encore.",
+
   // ----- La page d'accueil (index.html) : la lune qui devient son visage -----
   qamary: {
     nom: "Qamary",
@@ -88,10 +94,6 @@ window.CADEAU = {
     ],
     bouton: "Continuer"
   },
-
-  // 1. Le code secret à taper (4 à 6 chiffres)
-  code: "1704",
-  indice: "Indice : ta date",   // "" pour ne rien afficher
 
   // À qui est destiné le cadeau, et de qui il vient
   pour: "Mon amour",

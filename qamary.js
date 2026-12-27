@@ -572,8 +572,11 @@ void main() {
   }
   function bosse(t, a, m, b) { return t <= a || t >= b ? 0 : t < m ? soyeux((t - a) / (m - a)) : 1 - soyeux((t - m) / (b - m)); }
   function compter(t) { var n = 0, b = N; while (n < b) { var m = (n + b) >> 1; if (allumages[m] <= t) n = m + 1; else b = m; } return n; }
+  // Tant que le code n'est pas tapé, c'est la nouvelle lune : chaque chiffre l'allume un peu plus
+  var V = window.VERROU, lueur = V && V.ferme ? 0 : 1, eveil = -99;
   function scene(t, amb) {
     var v = {}, k; for (k in voies) v[k] = voies[k](t);
+    v.sol = mix(-1.52, v.sol, lueur);
     var alt = Math.exp(v.alt), d = RAYON + alt, sB = t - T.boum, calme = lisse(part(t, T.derriere, T.nom + 1)) / Math.pow(vue.z, 1.5);
     // La caméra tourne un peu autour d'elle quand elle apparaît ; à la fin, elle se balance doucement et suit le doigt
     var lac = -0.40 * bosse(t, T.boum, 20.2, 21.7) - 0.17 * bosse(t, 21.9, 23.8, 26.8), tang = v.lat + 0.12 * bosse(t, T.boum + 0.2, 21, 24.5);
@@ -590,6 +593,7 @@ void main() {
     if (sB < 0) {
       halo = mix(0.75 * (1 - lisse(part(t, 4, T.premier))), 1.05 + 0.4 * b, pleine) * (1 + 1.1 * Math.pow(part(t, T.boum - 0.55, T.boum), 3));
       hx += croissant * rL * 0.42 * vh / vw; hr *= 1 - 0.40 * croissant;                                       // la lueur vient du côté éclairé
+      halo *= mix(0.1, 1, lueur) * (1 + 1.5 * Math.exp((eveil - amb) * 1.7));
     } else halo = sB < 1.6 ? 1.6 * Math.exp(-sB * 9) : (0.80 + 0.22 * b + 0.06 * Math.sin(amb * 0.7)) * lisse(part(sB, 1.8, 5));
     return {
       t: t, amb: amb, cam: cam, M: M, boum: sB, rot: v.rot + (t < T.envol ? 0.02 * Math.sin(amb * 0.25) : 0), fond: fond, ech: ech, corps: sB <= 0 ? 1 : 0, b: b,
@@ -683,7 +687,7 @@ void main() {
 
   /* ---------- Déroulé ---------- */
   var etat = "charge", temps = 0, ambiance = 0, avant = 0, charge = false;
-  function touchee() { if (etat !== "accueil" || !charge) return; jouer(doux ? T.nom - 0.8 : 0); commencer(); }
+  function touchee() { if (etat !== "accueil" || !charge || (V && V.ferme)) return; jouer(doux ? T.nom - 0.8 : 0); commencer(); }
   function commencer() {
     document.body.classList.remove("accueil", "fini", "zoome"); vue = { z: 1, x: 0, y: 0 }; incl.x = incl.y = 0;
     if (doux) { temps = 60; return finir(); }
@@ -723,6 +727,10 @@ void main() {
       else if (m - saut > 2500) { saut = m; son.currentTime = temps + 0.1; }   // réseau lent, le son est parti en retard : il rejoint l'image
       temps += Math.min(0.25, reel) * r; textes(temps); if (temps >= T.fin) finir();
     } else if (etat === "fini") { temps += dt; interaction(dt); }
+    if (lueur < 1) {
+      lueur += ((V.ferme ? 0.8 * V.part : 1.02) - lueur) * Math.min(1, dt * 5); if (lueur > 1) lueur = 1;
+      if (!V.ferme && eveil < 0 && !doux) eveil = ambiance;
+    }
     if (!repos) surveiller(reel);                                     // avant le dessin : changer la définition efface l'image
     dessiner(scene(temps, ambiance));
   }
@@ -794,16 +802,23 @@ void main() {
   function image(src) { return new Promise(function (ok, non) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { non(new Error(src)); }; i.src = src; }); }
   function avantDelai(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]).catch(function () {}); }
   var polices = document.fonts ? avantDelai(Promise.all([document.fonts.load('800 40px "Nunito"'), document.fonts.load('400 40px "Great Vibes"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('400 40px "Aref Ruqaa"', Q.arabe), document.fonts.load('800 40px "Nunito"', LANGUES.join(""))]), 3500) : null;
+  function souffler() {                                               // entre deux étapes, la page répond ; et on ne gêne pas le code en train d'être tapé
+    return new Promise(function (ok) { (function voir() { if (V && V.ferme && performance.now() - V.touche < 450) setTimeout(voir, 100); else setTimeout(ok, 20); })(); });
+  }
   Promise.all([image("photos/lune.jpg"), image("photos/qamary.jpg"), image("photos/qamary-relief.jpg"), polices]).then(function (r) {
     images = { lune: r[0], photo: r[1], relief: r[2] };
     var c = toile2d(270, 630), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(images.relief, 0, 0, 270, 630);
-    dessinerPlanche(); dessinerNom(); composer({ l: 270, h: 315, d: x.getImageData(0, 0, 270, 630).data });
-    mesurer(); installer(); tracerCamera(); charge = true;
+    return [dessinerPlanche, dessinerNom, function () { composer({ l: 270, h: 315, d: x.getImageData(0, 0, 270, 630).data }); }, function () { mesurer(); installer(); tracerCamera(); }]
+      .reduce(function (p, etape) { return p.then(souffler).then(etape); }, Promise.resolve());
+  }).then(function () {
+    charge = true;
     toile.addEventListener("webglcontextlost", function (e) { e.preventDefault(); });
     toile.addEventListener("webglcontextrestored", function () { prog = {}; tex = {}; installer(); });
     addEventListener("resize", function () { mesurer(); tracerCamera(); });
     window.Qamary = { figer: function (t, amb, sansImage) { temps = t; if (t < T.fin) { etat = "fige"; textes(t); } else if (etat !== "fini") finir(); if (!sansImage) dessiner(scene(t, amb === undefined ? t : amb)); }, etat: function () { return { etat: etat, t: temps, echelle: echelle, flottant: flottant, familles: window.__compte }; } };
-    if (fige !== null) { document.body.classList.remove("accueil"); document.body.classList.add("pret"); if (fige >= T.fin) { temps = fige; finir(); avant = performance.now(); requestAnimationFrame(boucle); } else window.Qamary.figer(fige); return; }
-    etat = "accueil"; dessiner(scene(0, 0)); document.body.classList.add("pret"); $("lune").disabled = false; avant = performance.now(); requestAnimationFrame(boucle);
+    function montrer() { document.body.classList.remove("accueil"); document.body.classList.add("pret"); lueur = 1; if (fige >= T.fin) { temps = fige; finir(); avant = performance.now(); requestAnimationFrame(boucle); } else window.Qamary.figer(fige); }
+    if (fige !== null && !(V && V.ferme)) return montrer();
+    etat = "accueil"; dessiner(scene(0, 0)); document.body.classList.add("pret"); $("lune").disabled = false; avant = performance.now();
+    if (fige !== null) document.addEventListener("ouvert", montrer); else requestAnimationFrame(boucle);
   }).catch(function (e) { if (window.console) console.error(e); location.replace("portrait.html"); });
 })();

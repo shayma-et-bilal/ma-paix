@@ -10,10 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito:wght@500;800&display=swap">
 <link rel="stylesheet" href="portrait.css?v=3">
+<link rel="stylesheet" href="verrou.css?v=4">
 <link rel="preload" as="image" href="photos/portrait.jpg">
 </head>
-<body class="attente">
+<body class="attente verrou pret">
 <canvas id="toile" role="img" tabindex="0"></canvas>
+
+<section id="verrou" aria-label="Code pour entrer"></section>
 
 <header class="haut" id="haut">
   <h1><span id="titre"></span><span class="compte"><span id="compte">1</span> fois…</span></h1>
@@ -35,7 +38,8 @@
   <div><button type="button" class="action" id="action">Passer</button></div>
 </div>
 
-<script src="contenu.js?v=3"></script>
-<script src="portrait.js?v=3"></script>
+<script src="contenu.js?v=4"></script>
+<script src="verrou.js?v=4"></script>
+<script src="portrait.js?v=4"></script>
 </body>
 </html>

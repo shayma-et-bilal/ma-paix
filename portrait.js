@@ -300,7 +300,9 @@
     mesurer(); preparerPhoto(photo);
     calque = faireToile(L, H); cc = calque.getContext("2d"); preparer(cc);
     composer();
-    if (son) $("commencer").disabled = false; else commencer();
+    if (son) $("commencer").disabled = false;
+    else if (window.VERROU && VERROU.ferme) document.addEventListener("ouvert", commencer);
+    else commencer();
   }).catch(function () {
     document.body.classList.remove("attente");
     $("chute").textContent = "La photo n’a pas pu se charger. Recharge la page.";
