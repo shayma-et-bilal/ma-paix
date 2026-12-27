@@ -28,9 +28,9 @@ window.CADEAU = {
     description: "Portrait de Shayma qui sourit devant la pleine lune, dessiné avec 34 000 « je t’aime » en 52 langues",
     // Le bouton de la fin, qui mène au code, à la lettre et à la demande. texte: "" pour l'enlever.
     suite: { texte: "Il reste un secret", page: "secret.html" },
-    // La musique du reel : « Angel (Radio Edit) », Massive Attack et Horace Andy, dans le lecteur officiel Spotify.
-    // Pour changer : lien du titre sur Spotify, garde ce qui suit « /track/ ». "" = pas de musique.
-    musique: "spotify:track:251Z09sv8vS6YKYiRqcvw4"
+    // Le son. Il part dès qu'elle touche la lune, mais commence par 5 secondes de silence :
+    // la première basse tombe pile sur le premier « Je t'aime ». "" = pas de son.
+    son: "sons/qamary.mp3"
   },
 
   // ----- Les langues, et la page de secours (portrait.html) pour les très vieux téléphones -----

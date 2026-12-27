@@ -1,6 +1,6 @@
 # Qamary (page d'accueil)
 
-`index.html` : une lune en croissant dans la nuit. Elle la touche, la musique démarre et un film d'environ 30 secondes commence.
+`index.html` : une lune en croissant dans la nuit. Elle la touche, un film d'environ 30 secondes commence. Le son arrive avec les premiers mots.
 
 1. La caméra plonge vers la lune et la nuit tombe.
 2. Un « Je t'aime » s'allume tout seul, puis les 52 langues, puis 34 000 : c'est la lune elle-même qui est écrite.
@@ -10,10 +10,14 @@
 À la fin, chaque appui sur l'écran montre un des mots doux (liste `intro.mots` de `contenu.js`). Glisser le doigt fait tourner le portrait, pincer ou « Zoomer » permet de lire les mots. Le bouton doré « Il reste un secret » mène au code, aux photos, à la lettre et à la demande.
 
 ## Changer quelque chose
-Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, la musique, le bouton de la fin (`texte: ""` l'enlève).
+Tout est dans le bloc `qamary`, au début de `contenu.js` : les phrases du film, la phrase de fin, le son, le bouton de la fin (`texte: ""` l'enlève).
 
-## Musique
-« Angel (Radio Edit) » de Massive Attack et Horace Andy, celle du reel, dans le lecteur officiel Spotify. Sans compte Spotify connecté, le lecteur joue un extrait d'environ 30 secondes, et les grands moments du film tombent sur ses basses. Si le téléphone refuse de lancer la musique tout seul, la page demande d'appuyer sur ▶.
+## Son
+`sons/qamary.mp3` : 5 secondes de silence, puis ton son. La première basse tombe sur le premier « Je t'aime », la batterie entre sur la vague de mots. Ton extrait dure 13 secondes, alors il reprend deux fois sur l'entrée de la batterie : pile à l'explosion, puis quand « Qamary » s'écrit en or. Il s'éteint doucement à la fin.
+
+Le fichier part dès l'appui sur la lune, parce qu'un téléphone n'accepte de lancer un son qu'à ce moment-là. Pour mettre un autre son, garde ces 5 secondes de silence au début (réglage `son` dans `contenu.js`).
+
+C'est un extrait de « Angel » (Massive Attack), une chanson protégée : si on te demande de l'enlever, mets `son: ""`.
 
 ## Fichiers
 - `qamary.js`, `qamary.css` : le film (WebGL2, sans bibliothèque). Pour figer un instant : `index.html#t=21`.

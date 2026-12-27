@@ -1,12 +1,11 @@
 :root {
-  --nuit: #050613; --argent: #e9edf8; --or: #ecd3a1; --brume: #aeb6d0; --pied: 16px;
+  --nuit: #050613; --argent: #e9edf8; --or: #ecd3a1; --brume: #aeb6d0; --pied: calc(16px + env(safe-area-inset-bottom));
   --script: "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--nuit); color: var(--argent); }
 body { font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-body.avec-musique { --pied: calc(96px + env(safe-area-inset-bottom)); }
 [hidden] { display: none !important; }
 .lecteur-seul { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #ciel { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity 1.6s ease; }
@@ -45,6 +44,9 @@ body.accueil.pret #accueil { opacity: 1; visibility: visible; pointer-events: au
 .phrase.partie span { opacity: 0; filter: blur(7px); transform: translateY(-.35em); transition-duration: .55s; transition-delay: calc(var(--i) * 18ms); }
 .passer { position: fixed; z-index: 4; right: 6px; top: calc(4px + env(safe-area-inset-top)); opacity: 0; visibility: hidden; transition: opacity .6s ease; }
 body.film .passer { opacity: .8; visibility: visible; }
+.muet { position: fixed; z-index: 4; left: 4px; top: calc(4px + env(safe-area-inset-top)); width: 48px; padding: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .6s ease; }
+body.sonne .muet { opacity: .8; visibility: visible; }
+.muet .croix, .muet[aria-pressed="true"] .ondes { display: none; } .muet[aria-pressed="true"] .croix { display: inline; }
 
 /* ---------- La fin ---------- */
 .fin { position: fixed; z-index: 3; left: 0; right: 0; bottom: var(--pied); padding: 0 8px; text-align: center; pointer-events: none; visibility: hidden; }
@@ -62,15 +64,8 @@ body.fini .fin > .boutons { transition-delay: 1.9s; pointer-events: auto; }
 body.zoome .fin > .chute, body.zoome .fin > .aide, body.zoome #revoir, body.zoome #suite { opacity: 0; visibility: hidden; transition-delay: 0s; transition-duration: .3s; }
 body.zoome #lire { background: var(--nuit); color: var(--or); padding: 0 22px; box-shadow: 0 0 0 1px rgba(236, 211, 161, .5), 0 0 24px var(--nuit); }
 
-.musique { position: fixed; z-index: 4; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: calc(100% - 20px); max-width: 420px; height: 80px; }
-.musique iframe { display: block; border: 0; border-radius: 12px; color-scheme: normal; }
-body.attend-musique .musique { animation: appel 1.3s ease-in-out infinite; border-radius: 14px; }
-@keyframes appel { 50% { box-shadow: 0 0 0 3px var(--or), 0 0 34px rgba(236, 211, 161, .6); } }
-
 /* Téléphone à l'horizontale : image à gauche, texte à droite */
 @media (orientation: landscape) and (max-height: 520px) {
-  body.avec-musique { --pied: 96px; }
-  .musique { left: auto; right: 10px; transform: none; width: 38vw; }
   .bienvenue, .fin, .phrases { left: 58vw; }
   .bienvenue { padding: 0 12px; }
   #nom { font-size: 4rem; }

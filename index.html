@@ -23,7 +23,6 @@
     <h1 id="nom"></h1>
     <p class="sens"><span id="arabe" lang="ar" dir="rtl"></span> <span id="sens"></span></p>
     <p class="invite" id="invite" aria-live="polite"></p>
-    <button type="button" class="lien" id="sans-musique" hidden>Continuer sans musique</button>
   </div>
 </main>
 
@@ -31,6 +30,8 @@
 <p class="compteur" id="compteur" aria-hidden="true"><span id="compte">1</span> <small id="unite"></small></p>
 <div class="phrases" id="phrases" aria-live="polite"></div>
 <button type="button" class="lien passer" id="passer">Passer</button>
+<button type="button" class="lien muet" id="muet" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="ondes" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="croix" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<audio id="son" preload="auto"></audio>
 
 <!-- À la fin -->
 <footer class="fin" id="fin">
@@ -42,7 +43,6 @@
     <button type="button" class="lien" id="lire">Zoomer</button>
   </div>
 </footer>
-<div class="musique" id="musique" hidden><div id="lecteur"></div></div>
 
 <script src="contenu.js"></script>
 <script src="qamary.js"></script>

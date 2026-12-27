@@ -19,7 +19,7 @@
   var ETALE = 2.2;                                                   // secondes entre son sourire et le bord du portrait
   var Z0 = 0.1;                                                      // profondeur moyenne de son visage
   var NOM_BOITE = [0, -0.765, 1.5, 0.65625];                         // « Qamary » en or : centre, largeur, hauteur
-  // Les moments du film tombent sur les basses de l'extrait (107,35 à la minute, mesurées sur l'extrait Spotify)
+  // Les moments du film tombent sur les basses du son (107,35 à la minute)
   var T = { envol: 1.31, premier: 5.78, vague: 10.26, pleine: 14.73, boum: 19.2, sourire: 21.43, couleur: 23.67, derriere: 25.91, nom: 28.14, fin: 29.4 };
   var PHRASES = [[1.55, 5.2], [6.3, 9.9], [15.25, 18.95], [21.9, 26.7]];
   var doux = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -494,7 +494,7 @@ void main() {
   var vw, vh, Z = {};
   function mesurer() {
     vw = innerWidth; vh = innerHeight;
-    var couche = vw > vh && vh <= 520, musique = !$("musique").hidden, pied = couche ? 8 : musique ? 96 : 12, utile = vh - pied, large = couche ? vw * 0.58 : vw;
+    var couche = vw > vh && vh <= 520, pied = couche ? 8 : vh - $("fin").getBoundingClientRect().bottom, utile = vh - pied, large = couche ? vw * 0.58 : vw;
     var finH = couche ? 0 : $("fin").offsetHeight + 2;                 // place des textes de la fin
     Z.cx = large / 2; Z.accueilD = Math.min(large * 0.58, utile * (couche ? 0.62 : 0.38)); Z.accueilY = couche ? vh / 2 : utile * 0.27;
     Z.luneD = Math.min(large * 0.8, utile * (couche ? 0.8 : 0.56)); Z.luneY = couche ? vh / 2 : utile * 0.45;
@@ -664,38 +664,29 @@ void main() {
     $("compteur").classList.toggle("visible", t >= T.premier && t < T.boum - 0.35);
   }
 
-  /* ---------- Musique : lecteur officiel Spotify ---------- */
-  var son = null, joue = false, position = null, ignore = 0, sansAttendre = !Q.musique, charge = false;
-  function ouvrir() { if (charge && (son || sansAttendre)) $("lune").disabled = false; }
-  function musique() {
-    if (!Q.musique || fige !== null) { sansAttendre = true; return; }
-    document.body.classList.add("avec-musique"); $("musique").hidden = false;
-    window.onSpotifyIframeApiReady = function (api) {
-      api.createController($("lecteur"), { uri: Q.musique, width: "100%", height: 80, theme: "dark" }, function (c) {
-        c.addListener("ready", function () { son = c; ouvrir(); });
-        c.addListener("playback_started", function () { joue = true; if (etat === "accueil" || etat === "attente") commencer(); });
-        c.addListener("playback_update", function (e) { var d = e.data; if (d && !d.isPaused && !d.isBuffering && d.position > 0 && performance.now() > ignore) position = { s: d.position / 1000, a: performance.now(), extrait: d.duration < 60000 }; else position = null; });
-      });
-    };
-    var s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true;
-    s.onerror = function () { document.body.classList.remove("avec-musique"); $("musique").hidden = true; sansAttendre = true; mesurer(); tracerCamera(); ouvrir(); };
-    document.body.appendChild(s);
-    setTimeout(function () { sansAttendre = true; ouvrir(); }, 5000);
+  /* ---------- Son ---------- */
+  // Le fichier a la même horloge que le film : 5 secondes de silence, puis la première basse sur le premier « Je t'aime ».
+  // Il part donc dès l'appui sur la lune, le seul moment où un téléphone accepte de lancer un son.
+  var son = null, repere = { s: 0, a: 0 }, saut = 0, reprise = false;
+  if (Q.son && fige === null) {
+    son = $("son"); son.src = Q.son;
+    son.addEventListener("playing", function () { document.body.classList.add("sonne"); });
+    ["pause", "ended", "error"].forEach(function (n) { son.addEventListener(n, function () { document.body.classList.remove("sonne"); }); });
+    $("muet").addEventListener("click", function () { son.muted = !son.muted; this.setAttribute("aria-pressed", son.muted); });
+  }
+  function relancer() { var p = son.play(); if (p) p.catch(function () { /* son refusé : le film continue en silence */ }); }
+  function jouer(t) { if (!son) return; if (son.currentTime !== t) try { son.currentTime = t; } catch (e) { /* pas encore chargé */ } relancer(); }
+  function entendu() {                                                // où en est le son, sans les à-coups de l'horloge du navigateur
+    if (!son || son.paused || son.seeking || son.readyState < 3) return null;
+    var m = performance.now(), s = son.currentTime; if (s !== repere.s) repere = { s: s, a: m };
+    return s > 0 && m - repere.a < 600 ? s + (m - repere.a) / 1000 : null;
   }
 
   /* ---------- Déroulé ---------- */
-  var etat = "charge", temps = 0, ambiance = 0, avant = 0;
-  function touchee() {
-    if (etat !== "accueil" || !charge || $("lune").disabled) return;
-    if (!son || joue) return commencer();
-    etat = "attente"; $("lune").disabled = true; son.play();
-    setTimeout(function () {                                          // certains téléphones exigent un appui sur le lecteur lui-même
-      if (etat !== "attente") return;
-      $("invite").textContent = "Appuie sur ▶ juste en bas pour lancer la musique."; $("sans-musique").hidden = false; document.body.classList.add("attend-musique");
-    }, 2200);
-  }
+  var etat = "charge", temps = 0, ambiance = 0, avant = 0, charge = false;
+  function touchee() { if (etat !== "accueil" || !charge) return; jouer(doux ? T.nom - 0.8 : 0); commencer(); }
   function commencer() {
-    document.body.classList.remove("attend-musique", "accueil", "fini", "zoome"); vue = { z: 1, x: 0, y: 0 }; incl.x = incl.y = 0;
+    document.body.classList.remove("accueil", "fini", "zoome"); vue = { z: 1, x: 0, y: 0 }; incl.x = incl.y = 0;
     if (doux) { temps = 60; return finir(); }
     etat = "film"; temps = 0; document.body.classList.add("film");
   }
@@ -704,13 +695,12 @@ void main() {
     $("lire").textContent = "Zoomer"; prochain = 0; geste = performance.now(); dire(Q.chute); $("aide").textContent = Q.aide;
   }
   function voile(suite) { toile.style.transition = "opacity .35s"; toile.style.opacity = 0; setTimeout(function () { suite(); toile.style.opacity = 1; setTimeout(function () { toile.style.transition = toile.style.opacity = ""; }, 400); }, 360); }
-  $("accueil").addEventListener("click", function (e) { if (e.target.id !== "sans-musique") touchee(); });   // la lune, ou n'importe où autour
-  $("sans-musique").addEventListener("click", commencer);
-  $("passer").addEventListener("click", function () { if (etat === "film") voile(function () { temps = Math.max(temps, T.fin + 1); finir(); }); });
-  $("revoir").addEventListener("click", function () { if (etat !== "fini") return; voile(function () { position = null; ignore = performance.now() + 900; if (son) son.restart(); commencer(); }); });
+  $("accueil").addEventListener("click", touchee);                    // la lune, ou n'importe où autour
+  $("passer").addEventListener("click", function () { if (etat === "film") voile(function () { temps = Math.max(temps, T.fin + 1); finir(); if (son && !son.paused) son.currentTime = temps; }); });
+  $("revoir").addEventListener("click", function () { if (etat !== "fini") return; jouer(0); voile(commencer); });
 
   // Téléphone qui peine : on baisse la définition. Si ça ne change rien (économie d'énergie), on la remet et on n'y touche plus.
-  var mesures = [], cumul = 0, essai = null, verrou = fige !== null, rattrape = false, geste = 0, pair = 0;
+  var mesures = [], cumul = 0, essai = null, verrou = fige !== null, geste = 0, pair = 0;
   function surveiller(reel) {
     if (verrou || !reel) return;
     var n = mesures.push(reel); cumul += reel; if (n < 24 && (n < 5 || cumul < 1.2)) return;   // 24 images, ou un peu plus d'une seconde si ça rame vraiment
@@ -719,15 +709,20 @@ void main() {
     else if (md > 0.027 && echelle > 0.34) { essai = { e: echelle, md: md }; echelle = Math.max(0.34, echelle * (md > 0.15 ? 0.45 : md > 0.05 ? 0.62 : 0.8)); tailler(); }
     else essai = null;
   }
-  document.addEventListener("visibilitychange", function () { rattrape = true; mesures = []; cumul = 0; });
+  document.addEventListener("visibilitychange", function () {         // elle change d'appli : le son attend son retour
+    mesures = []; cumul = 0; if (!son) return;
+    if (document.hidden) { if (!son.paused) { reprise = true; son.pause(); } } else if (reprise) { reprise = false; relancer(); }
+  });
   function boucle(m) {
     requestAnimationFrame(boucle);
     var repos = etat === "fini" && !doigts.size && m - geste > 9000 && vue.z === 1; if (repos && (pair ^= 1)) return;   // au repos, une image sur deux : moins de batterie
     var reel = (m - avant) / 1000 || 0, dt = Math.min(0.1, reel); avant = m; ambiance += dt;
     if (etat === "film") {
-      var r = 1;
-      if (position && position.extrait) { var ec = position.s + (performance.now() - position.a) / 1000 - temps; if (Math.abs(ec) < 3) r = 1 + borne(ec * 1.2, -0.35, 0.35); else if (rattrape && ec > 0) temps += ec; rattrape = false; }   // le film se cale sur la musique
-      temps += dt * r; textes(temps); if (temps >= T.fin) finir();
+      var r = 1, e = entendu(), ec = e === null ? 0 : e - temps;
+      if (ec > 0.7) temps += ec;                                      // l'image a pris du retard : elle rejoint le son
+      else if (ec > -0.7) r = 1 + borne(ec * 1.2, -0.35, 0.35);       // le film se cale sur le son
+      else if (m - saut > 2500) { saut = m; son.currentTime = temps + 0.1; }   // réseau lent, le son est parti en retard : il rejoint l'image
+      temps += Math.min(0.25, reel) * r; textes(temps); if (temps >= T.fin) finir();
     } else if (etat === "fini") { temps += dt; interaction(dt); }
     if (!repos) surveiller(reel);                                     // avant le dessin : changer la définition efface l'image
     dessiner(scene(temps, ambiance));
@@ -800,7 +795,6 @@ void main() {
   function image(src) { return new Promise(function (ok, non) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { non(new Error(src)); }; i.src = src; }); }
   function avantDelai(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]).catch(function () {}); }
   var polices = document.fonts ? avantDelai(Promise.all([document.fonts.load('800 40px "Nunito"'), document.fonts.load('400 40px "Great Vibes"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('400 40px "Aref Ruqaa"', Q.arabe), document.fonts.load('800 40px "Nunito"', LANGUES.join(""))]), 3500) : null;
-  musique();
   Promise.all([image("photos/lune.jpg"), image("photos/qamary.jpg"), image("photos/qamary-relief.jpg"), polices]).then(function (r) {
     images = { lune: r[0], photo: r[1], relief: r[2] };
     var c = toile2d(270, 630), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(images.relief, 0, 0, 270, 630);
@@ -811,6 +805,6 @@ void main() {
     addEventListener("resize", function () { mesurer(); tracerCamera(); });
     window.Qamary = { figer: function (t, amb, sansImage) { temps = t; if (t < T.fin) { etat = "fige"; textes(t); } else if (etat !== "fini") finir(); if (!sansImage) dessiner(scene(t, amb === undefined ? t : amb)); }, etat: function () { return { etat: etat, t: temps, echelle: echelle, flottant: flottant, familles: window.__compte }; } };
     if (fige !== null) { document.body.classList.remove("accueil"); document.body.classList.add("pret"); if (fige >= T.fin) { temps = fige; finir(); avant = performance.now(); requestAnimationFrame(boucle); } else window.Qamary.figer(fige); return; }
-    etat = "accueil"; dessiner(scene(0, 0)); document.body.classList.add("pret"); ouvrir(); avant = performance.now(); requestAnimationFrame(boucle);
+    etat = "accueil"; dessiner(scene(0, 0)); document.body.classList.add("pret"); $("lune").disabled = false; avant = performance.now(); requestAnimationFrame(boucle);
   }).catch(function (e) { if (window.console) console.error(e); location.replace("portrait.html"); });
 })();
