@@ -29,8 +29,8 @@
 
   $("titre").textContent = P.titre;
   $("chute").textContent = P.chute;
-  $("signature").textContent = P.signature;
-  $("detail").textContent = "écrit en " + nb + " langues";
+  $("invite").textContent = P.invite;
+  $("detail").textContent = "Écrit en " + nb + " langues, par " + P.signature;
   toile.setAttribute("aria-label", P.description);
 
   /* ---------- Mise en page des mots ---------- */
@@ -116,8 +116,9 @@
     vw = window.innerWidth; vh = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 3);
     toile.width = Math.round(vw * dpr); toile.height = Math.round(vh * dpr);
     var couche = vw > vh && vh <= 520;
-    base = (couche ? vh : Math.min(vh * 0.7, vw * 1.5)) / H;
-    milieu = vh * (couche ? 0.5 : 0.485);
+    var pied = document.body.classList.contains("avec-musique") ? 80 : 0;    // le lecteur prend de la place en bas
+    base = (couche ? vh : Math.min((vh - pied) * 0.72, vw * 1.5)) / H;
+    milieu = couche ? vh * 0.5 : (vh - pied) * 0.495;
   }
 
   function dessiner(net) {
@@ -199,6 +200,7 @@
   $("action").addEventListener("click", function () {
     if (!fini) return terminer();
     if (cam.z > 1.02) return glisser(L / 2, H / 2, 1);
+    if (son) son.restart();
     lancer();
   });
 
@@ -273,6 +275,35 @@
   });
   window.addEventListener("resize", function () { mesurer(); if (fini) demander(); });
 
+  /* ---------- Musique : lecteur officiel Spotify ---------- */
+  // L'écriture démarre avec la musique, qu'on touche « Commencer » ou le lecteur lui-même.
+  var son = null, pret = false, joue = false, parti = false, sansAttendre = !P.musique;
+  function ouvrir() { if (pret && (son || sansAttendre)) $("commencer").disabled = false; }
+  function commencer() {
+    if (parti || !pret) return;
+    parti = true; document.body.classList.remove("attente");
+    if (doux) terminer(); else lancer();
+  }
+  $("commencer").addEventListener("click", function () {
+    this.disabled = true;
+    if (!son || joue) return commencer();
+    son.play();
+    setTimeout(commencer, 2500);                                   // la musique tarde ou ne part pas : on commence quand même
+  });
+  if (P.musique) {
+    document.body.classList.add("avec-musique"); $("musique").hidden = false;
+    window.onSpotifyIframeApiReady = function (api) {
+      api.createController($("lecteur"), { uri: P.musique, width: "100%", height: 80, theme: "dark" }, function (c) {
+        c.addListener("ready", function () { son = c; ouvrir(); });
+        c.addListener("playback_started", function () { joue = true; commencer(); });
+      });
+    };
+    var sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
+    sc.onerror = function () { document.body.classList.remove("avec-musique"); $("musique").hidden = true; sansAttendre = true; ouvrir(); if (pret) { mesurer(); demander(); } };
+    document.body.appendChild(sc);
+    setTimeout(function () { sansAttendre = true; ouvrir(); }, 4000);   // réseau lent : on ne bloque pas la page
+  }
+
   /* ---------- Départ ---------- */
   var photo = new Image();
   var photoPrete = new Promise(function (ok, non) { photo.onload = ok; photo.onerror = non; });
@@ -282,8 +313,10 @@
     mesurer(); preparerPhoto(photo);
     calque = faireToile(L, H); cc = calque.getContext("2d"); preparer(cc);
     composer();
-    if (doux) terminer(); else lancer();
+    pret = true; ouvrir();
+    if (!P.musique || joue) commencer();
   }).catch(function () {
+    document.body.classList.remove("attente");
     $("chute").textContent = "La photo n’a pas pu se charger. Recharge la page.";
     document.body.classList.add("fini");
   });

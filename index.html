@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="portrait.css">
 <link rel="preload" as="image" href="photos/portrait.jpg">
 </head>
-<body>
+<body class="attente">
 <canvas id="toile" role="img" tabindex="0"></canvas>
 
 <header class="haut" id="haut">
@@ -22,11 +22,19 @@
 <footer class="bas" id="bas">
   <p class="chute" id="chute"></p>
   <p class="detail" id="detail"></p>
-  <p class="signature" id="signature"></p>
   <p class="aide" id="aide">Zoome sur ton visage pour lire les mots</p>
 </footer>
 
-<button type="button" class="action" id="action">Passer</button>
+<!-- Écran de départ : un téléphone ne joue du son qu'après un toucher -->
+<div class="depart" id="depart">
+  <p id="invite"></p>
+  <button type="button" id="commencer" disabled>Commencer</button>
+</div>
+
+<div class="pied">
+  <button type="button" class="action" id="action">Passer</button>
+  <div class="musique" id="musique" hidden><div id="lecteur"></div></div>
+</div>
 
 <script src="contenu.js"></script>
 <script src="portrait.js"></script>

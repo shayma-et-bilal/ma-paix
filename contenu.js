@@ -15,6 +15,10 @@ window.CADEAU = {
     titre: "J’ai écrit « je t’aime »",
     chute: "…jusqu’à ce que la lettre devienne toi",
     signature: "Bilal",
+    invite: "Monte le son, j’ai quelque chose à te dire",
+    // La musique du reel : « Angel (Radio Edit) », Massive Attack et Horace Andy, dans le lecteur officiel Spotify.
+    // Pour changer : lien du titre sur Spotify, garde ce qui suit « /track/ ». "" = pas de musique.
+    musique: "spotify:track:251Z09sv8vS6YKYiRqcvw4",
     // Un homme qui parle à une femme. Vérifié sur en.wiktionary.org/wiki/I_love_you
     langues: [
       "Je t’aime", "كنبغيك", "أحبكِ", "Hamlaγkem", "I love you", "Te amo", "Ti amo", "Eu te amo", "Te iubesc",

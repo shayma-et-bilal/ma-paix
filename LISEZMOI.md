@@ -2,7 +2,8 @@
 
 `index.html` écrit 34 000 fois « je t'aime », en 52 langues, jusqu'à dessiner le portrait. Une fois le dessin fini, on peut zoomer (pincer, double appui ou molette) pour lire les mots.
 
-- Textes, prénom, photo et langues : bloc `portrait` au début de `contenu.js`.
+- Musique : « Angel (Radio Edit) » de Massive Attack et Horace Andy, celle du reel, dans le lecteur officiel Spotify. Sans compte Spotify connecté, le lecteur joue un extrait d'environ 30 secondes. L'écriture démarre avec la musique.
+- Textes, prénom, photo, musique et langues : bloc `portrait` au début de `contenu.js`.
 - Portrait : `photos/portrait.jpg`, détouré sur fond noir, format 6:7.
 - Traductions vérifiées sur https://en.wiktionary.org/wiki/I_love_you
 - Il n'y a pas de code secret sur cette page.

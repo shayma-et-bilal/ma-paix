@@ -1,4 +1,4 @@
-:root { --fond: #070608; --creme: #fbeef0; --rose: #e8c1b8; }
+:root { --pied: 58px; --fond: #070608; --creme: #fbeef0; --rose: #e8c1b8; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--fond); color: var(--creme); }
 body { font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -8,27 +8,38 @@ body { font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; 
 
 .haut, .bas { position: fixed; left: 0; right: 0; z-index: 2; padding: 0 22px; text-align: center; pointer-events: none; transition: opacity .5s ease; }
 .haut { top: 0; padding-top: calc(4.6vh + env(safe-area-inset-top)); padding-bottom: 5vh; background: linear-gradient(var(--fond) 62%, transparent); }
-.bas { bottom: 0; padding-bottom: calc(62px + env(safe-area-inset-bottom)); padding-top: 6vh; background: linear-gradient(transparent, var(--fond) 34%); }
+.bas { bottom: 0; padding-bottom: calc(var(--pied) + env(safe-area-inset-bottom)); padding-top: 6vh; background: linear-gradient(transparent, var(--fond) 34%); }
 body.zoome .haut, body.zoome .bas { opacity: 0; }
 
-h1, .chute, .signature { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; text-shadow: 0 0 22px rgba(232, 150, 170, .45); }
+h1, .chute, .depart p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; text-shadow: 0 0 22px rgba(232, 150, 170, .45); }
 h1 { font-size: clamp(1.7rem, min(7.6vw, 4.6vh), 3rem); line-height: 1.08; }
 h1 > span { display: block; }
 .compte { font-size: 1.28em; font-variant-numeric: tabular-nums lining-nums; }
 .chute { font-size: clamp(1.45rem, min(6.4vw, 3.9vh), 2.5rem); line-height: 1.12; text-wrap: balance; }
-.detail { margin: 10px 0 0; font-size: .8rem; color: var(--rose); }
-.signature { margin-top: 6px; font-size: 1.2rem; font-weight: 500; }
-.aide { margin: 8px 0 0; font-size: .8rem; opacity: .7; }
+.detail { margin: 6px 0 0; font-size: .8rem; color: var(--rose); }
+.aide { margin: 4px 0 0; font-size: .8rem; opacity: .7; }
 
 .bas > * { opacity: 0; transform: translateY(8px); transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1); }
 body.fini .bas > * { opacity: 1; transform: none; }
 body.fini .bas > .detail { transition-delay: .7s; }
-body.fini .bas > .signature { transition-delay: 1.1s; }
 body.fini .bas > .aide { opacity: .7; transition-delay: 2.2s; }
 
+/* Bas de l'écran : le bouton, puis le lecteur (toujours visible) */
+.pied { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 10px calc(8px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+.musique { width: 100%; max-width: 420px; height: 80px; pointer-events: auto; }
+.musique iframe { display: block; border: 0; border-radius: 12px; color-scheme: normal; }
+body.avec-musique { --pied: 138px; }
+
+.depart { position: fixed; inset: 0 0 var(--pied); z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 0 32px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+body.attente .depart { opacity: 1; visibility: visible; transition-delay: 0s; }
+body.attente .haut, body.attente .action { visibility: hidden; }
+.depart p { font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.15; max-width: 14em; text-wrap: balance; }
+.depart button { min-height: 52px; padding: 0 32px; border: 0; border-radius: 26px; background: var(--rose); color: #2a1218; font: 800 1.05rem "Nunito", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+.depart button:disabled { opacity: .45; }
+.depart button:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+
 .action {
-  position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom));
-  min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: rgba(7, 6, 8, .88); color: var(--rose);
+  pointer-events: auto; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: rgba(7, 6, 8, .88); color: var(--rose);
   font: 500 .95rem "Nunito", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
 }
 .action:focus-visible { outline: 2px solid var(--rose); }
@@ -37,7 +48,8 @@ body.fini .bas > .aide { opacity: .7; transition-delay: 2.2s; }
 /* Téléphone à l'horizontale : le texte passe sur les côtés */
 @media (orientation: landscape) and (max-height: 520px) {
   .haut, .bas { width: 32vw; padding: 0 12px; background: none; top: 50%; bottom: auto; transform: translateY(-50%); }
-  .haut { right: auto; } .bas { left: auto; }
+  .haut { right: auto; } .bas { left: auto; top: 38%; }
+  .pied { left: auto; width: 32vw; }
   h1 { font-size: 1.7rem; } .chute { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .bas > * { transition-duration: .01s; transition-delay: 0s !important; transform: none; } }
